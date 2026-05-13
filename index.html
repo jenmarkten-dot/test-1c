@@ -185,7 +185,14 @@
 </div>
 
 <div class="search-bar">
-  <input type="text" id="search" placeholder="Поиск по вопросу или ответу..." oninput="filterCards()">
+    <input 
+        type="text" 
+        id="search" 
+        placeholder="Поиск по вопросу или ответу..."
+        oninput="toggleClearButton(); filterCards()"
+    >
+
+    <span class="clear-btn" onclick="clearSearch()">✖</span>
 </div>
 
 <div class="container" id="cards-container">
@@ -425,6 +432,22 @@ qa.forEach(([q, a], i) => {
   container.appendChild(card);
 });
 
+function clearSearch() {
+    const input = document.getElementById('search');
+    input.value = '';
+    input.focus();
+
+    toggleClearButton();
+    filterCards();
+}
+
+function toggleClearButton() {
+    const input = document.getElementById('search');
+    const btn = document.querySelector('.clear-btn');
+
+    btn.style.display = input.value ? 'block' : 'none';
+}
+  
 function filterCards() {
   const val = document.getElementById('search').value.toLowerCase().trim();
   let count = 0;
